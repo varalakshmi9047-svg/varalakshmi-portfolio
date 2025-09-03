@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Varalakshmi.K - Portfolio</title>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { line-height: 1.6; background: #f4f4f9; color: #333; }
+    h1, h2, h3 { color: #222; }
+    a { text-decoration: none; color: #fff; margin: 0 10px; transition: 0.3s; }
+    a:hover { color: #ffd700; }
+    header { background: #4b0082; color: #fff; padding: 15px; text-align: center; position: sticky; top: 0; z-index: 1000; }
+    nav { margin-top: 10px; }
+    #home { background: #00c2cb; color: #fff; text-align: center; padding: 80px 20px; }
+    #home h2 { font-size: 2.5rem; margin-bottom: 10px; }
+    #home p { font-size: 1.2rem; }
+    section { padding: 50px 20px; max-width: 1000px; margin: auto; }
+    .skills-list { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill { background: #eee; padding: 10px 15px; border-radius: 5px; font-weight: bold; transition: 0.3s; }
+    .skill:hover { background: #4b0082; color: #fff; }
+    .projects { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+    .project-card { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); flex: 1 1 300px; transition: 0.3s; }
+    .project-card:hover { transform: scale(1.05); }
+    form { display: flex; flex-direction: column; gap: 15px; }
+    input, textarea, button { padding: 12px; border: 1px solid #ccc; border-radius: 5px; outline: none; }
+    button { background: #4b0082; color: #fff; border: none; cursor: pointer; transition: 0.3s; }
+    button:hover { background: #320055; }
+    #response { margin-top: 10px; font-weight: bold; }
+    footer { text-align: center; padding: 20px; background: #222; color: #fff; margin-top: 20px; }
+    footer a { color: #ffd700; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Portfolio</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Home -->
+  <section id="home">
+    <h2 id="home-title"></h2>
+    <p>Web Developer | Designer | Dreamer</p>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I am <b>Varalakshmi.K</b>, a student learning web development. I enjoy creating simple, responsive websites and exploring new technologies.</p>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2>My Skills</h2>
+    <div class="skills-list">
+      <div class="skill">HTML</div>
+      <div class="skill">CSS</div>
+      <div class="skill">JavaScript</div>
+      <div class="skill">Python</div>
+      <div class="skill">C Programming</div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+      <div class="project-card">
+        <h3>Portfolio Website</h3>
+        <p>A sleek personal site built with HTML, CSS, and JS.</p>
+      </div>
+      <div class="project-card">
+        <h3>Weather App</h3>
+        <p>Real-time weather updates using OpenWeather API.</p>
+      </div>
+      <div class="project-card">
+        <h3>Calculator</h3>
+        <p>A basic calculator web app made with JavaScript.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form id="contactForm">
+      <input type="text" id="name" name="user_name" placeholder="Your Name" required>
+      <input type="email" id="email" name="user_email" placeholder="Your Email" required>
+      <textarea id="message" name="message" rows="4" placeholder="Your Message" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+    <p id="response"></p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Varalakshmi.K | All rights reserved. | 
+       <a href="mailto:varalakshmi9047@gmail.com">varalakshmi9047@gmail.com</a></p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Typing Effect
+    const text = "Hi, I'm Varalakshmi.K 👋";
+    let i = 0;
+    function typeEffect() {
+      if (i < text.length) {
+        document.getElementById("home-title").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeEffect, 100);
+      }
+    }
+    window.onload = typeEffect;
+
+    // Initialize EmailJS
+    (function(){
+      emailjs.init("YOUR_PUBLIC_KEY"); // Replace with your EmailJS public key
+    })();
+
+    // Contact Form Submission
+    document.getElementById("contactForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      emailjs.sendForm("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", this)
+        .then(() => {
+          document.getElementById("response").innerText = "✅ Message sent successfully!";
+          document.getElementById("response").style.color = "green";
+          this.reset();
+        }, (error) => {
+          document.getElementById("response").innerText = "❌ Failed to send message. Try again.";
+          document.getElementById("response").style.color = "red";
+        });
+    });
+  </script>
+</body>
+</html>
